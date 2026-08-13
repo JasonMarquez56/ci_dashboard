@@ -9,6 +9,7 @@ CREATE TABLE builds (
   id SERIAL PRIMARY KEY,
   repo_id INT REFERENCES repos(id),
   status VARCHAR CHECK(status IN ('queued','in_progress','success','failure')),
+  github_run_id BIGINT UNIQUE,
   commit_sha VARCHAR,
   branch VARCHAR,
   started_at TIMESTAMP,
